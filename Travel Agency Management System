@@ -1,0 +1,113 @@
+#program to generate a travel agency tour management system
+
+def view_tour_packages(var):
+    Name = str(input("Enter your name:")).strip()
+    Mob_no =  int(input("Enter your mobile number:"))
+    hmpg = int(input("How many people going?:"))
+    print(f"ID \t Destination \t Days \t Price")
+    
+    for i in var:
+        print(f"{i['ID']} \t {i['Destination']} \t {i['Days']} Days \t {i['Price']}")
+    pack_sel = int(input("Select package ID to book:"))
+        
+    for i in var:
+        if i ["ID"] == pack_sel:
+            ind_book = {"Name":Name,"Mob_no":Mob_no,"hmpg":hmpg,"ID":i["ID"],"Destination":i["Destination"],"Days":i["Days"],"Price":i["Price"],"tot":0}
+    return(pack_sel,ind_book)
+                
+def book_a_tour(tourist_detail):
+    gst=1800
+    print(f"Booking Successful for {tourist_detail['Name']} to {tourist_detail['Destination']}!")
+    per_head_cost_withgst = tourist_detail["Price"]+gst
+    total = per_head_cost_withgst * tourist_detail["hmpg"]  
+    print(f"Total Amount(incl.gst):Rs.{total:.2f}")
+    tourist_detail["tot"] = total   
+    return[tourist_detail]
+
+def show_all_bookings(Pb):
+    print("All Bookings:-")
+    print(f" Name \t Mobile \t Destination \t Days \t Members \t total(rs.)")
+    
+    for i in Pb:  
+        print(f"{i['Name']} \t {i['Mob_no']} \t{i['Destination']} \t {i['Days']} \t {i['hmpg']} \t rs.{i['tot']:.2f}")
+    
+def search_booking(fb):
+    print("Searching Booking:")
+    tourist_name = input("Enter a Name to search booking:").strip()
+    
+    for i in fb:
+        if i["Name"] == tourist_name:   
+            print("Booking Found :")
+            print(f"Name: {i['Name']}")
+            print(f"Mobile: {i['Mob_no']}")   
+            print(f"Destination: {i['Destination']}")
+            print(f"Members: {i['hmpg']}")
+            print(f"Gst(person:Rs.1800.00)")
+            print(f"Total Cost: {i['tot']:.2f}")  
+            break
+    else:   
+        print("No Booking Found")
+        
+def cancel_booking(fb):
+    tourist_name = input("Enter a Name to cancel booking:").strip()
+    for i in fb:
+        if i["Name"] == tourist_name:   
+            print(f"Booking found for {i['Name']} to {i['Destination']}")   
+            confirm = input("Are you sure you want to cancel? (Yes/No):").strip().lower()
+            if confirm =="yes":
+                print("Booking cancelled succesfully")
+                fb.remove(i)
+            else:
+                print("Booking cancel is failed")
+            break
+
+            
+
+def Exit():
+    print("Thank You!!!!!for using our Travel bookig system")
+    exit()
+    
+tour=[{"ID":1,"Destination":"Ooty","Days":3,"Price":5000},
+      {"ID":2,"Destination":"Kodaikanal","Days":4,"Price":6500},
+      {"ID":3,"Destination":"Goa","Days":5,"Price":10000},
+      {"ID":4,"Destination":"Kerala","Days":6,"Price":12000},
+      {"ID":5,"Destination":"Manali","Days":7,"Price":15000}]
+
+final_booking=[]
+tourist_detail={}
+
+for i  in range(7):
+    print("="*5,"Travel Agency Tour Management System","="*5)
+    print("1).View tour packages")
+    print("2).Book a tour")
+    print("3).Show all Bookings")
+    print("4).Search Booking")
+    print("5).Cancel Booking")
+    print("6).Exit")
+    choice=int(input("Enter your choice (1-6):"))
+    
+    if choice == 1:
+        print("=" * 40)
+        Selected,tourist_detail = view_tour_packages(tour)
+        
+    elif choice == 2:
+        print("=" * 40)
+        final_booking = book_a_tour(tourist_detail)
+        
+    elif choice==3:
+        print("="*40)
+        show_all_bookings(final_booking)   
+    elif choice==4:
+        print("="*40)
+        search_booking(final_booking)   
+    elif choice==5:
+        print("="*40)
+        cancel_booking(final_booking)
+                    
+    elif choice==6:
+        print("="*40)
+        exit()
+                        
+    else:
+        print("="*40)
+        print("Invalid choice")
